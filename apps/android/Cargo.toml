@@ -1,0 +1,11 @@
+[workspace]
+[package]
+name = "nes_android"
+edition = "2021"
+version = "0.1.0"
+[lib]
+path = "src/main/rust/lib.rs"
+crate-type = ["cdylib"]
+[dependencies]
+nes-core = {path="../../core"}
+jni = "0.21"

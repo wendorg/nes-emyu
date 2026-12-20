@@ -1,0 +1,13 @@
+[workspace]
+
+[package]
+name = "nes-web"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+nes-core = { path = "../../core" }
+wasm-bindgen = "=0.2.105"

@@ -1,0 +1,17 @@
+name: NES
+targets:
+  NES:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources: [App]
+    dependencies:
+      - framework: target/NesCore.xcframework
+        embed: false
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: org.example.NESPlayer
+      SWIFT_VERSION: "5.0"
+      GENERATE_INFOPLIST_FILE: YES
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
+      TARGETED_DEVICE_FAMILY: "1"
+      INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait

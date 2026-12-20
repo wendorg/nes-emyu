@@ -1,0 +1,9 @@
+[workspace]
+[package]
+name = "nes-ios"
+version = "0.1.0"
+edition = "2021"
+[lib]
+crate-type = ["staticlib"]
+[dependencies]
+nes-core = { path = "../../core" }

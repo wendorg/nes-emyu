@@ -1,0 +1,1 @@
+module NesCore { header "nes.h" export * }

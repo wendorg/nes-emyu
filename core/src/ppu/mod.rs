@@ -24,6 +24,14 @@ pub struct Ppu {
     back: Vec<u8>,
 }
 impl Ppu {
+    pub fn set_vertical(&mut self, v: bool) {
+        self.vertical = v
+    }
+    // Approximate one filtered A12 rise per rendered scanline.
+    pub fn mapper_clock(&self) -> bool {
+        (self.line < 240 || self.line == 261) && self.dot == 260 && self.mask & 0x18 != 0
+    }
+
     pub fn new(vertical: bool) -> Self {
         let front = [0, 0, 0, 255].repeat(RGBA_LEN / 4);
         Self {

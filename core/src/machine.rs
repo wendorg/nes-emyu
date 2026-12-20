@@ -50,6 +50,11 @@ impl Devices for Board {
         match a {
             0x2000..=0x2007 => self.ppu.write(a, v, &mut self.edges),
             0x4016 => self.pads.write(v),
+            0x8000..=0xffff => {
+                self.cart.write(a, v);
+                self.ppu
+                    .set_vertical(self.cart.mirroring() == Mirroring::Vertical)
+            }
             _ => self.apu.write(a, v),
         }
     }
@@ -114,7 +119,7 @@ impl Machine {
                 if let Some(s) = self.board.apu.tick() {
                     self.samples.push(s)
                 }
-                self.lines.irq_level = self.board.apu.irq();
+                self.lines.irq_level = self.board.apu.irq() || self.board.cart.irq();
                 self.phase = Phase::Ppu0;
             }
             phase => {
@@ -127,6 +132,9 @@ impl Machine {
                     }
                     _ => unreachable!(),
                 };
+                if self.board.ppu.mapper_clock() {
+                    self.board.cart.scanline()
+                }
                 return Ok(self.board.ppu.tick(self.board.cart.chr(), &mut self.lines));
             }
         }

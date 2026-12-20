@@ -78,7 +78,7 @@ class Player : Activity() {
         if (request != 1 || code != RESULT_OK) return
         worker.execute {
             try {
-                val bytes = ByteArray(40977)
+                val bytes = ByteArray(65553)
                 var n = 0
                 requireNotNull(contentResolver.openInputStream(uri)).use { stream ->
                     while (n < bytes.size) {

@@ -6,7 +6,7 @@ int main(int argc, char **argv) {
     assert(argc == 2);
     FILE *file = fopen(argv[1], "rb");
     assert(file);
-    uint8_t data[40977];
+    uint8_t data[65553];
     uint32_t size = fread(data, 1, sizeof data, file);
     fclose(file);
     NesMachine *m = NULL;

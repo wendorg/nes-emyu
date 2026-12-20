@@ -54,7 +54,7 @@ impl Bus {
                         })
                     }
                     0x4015 => d.write(addr, v & 15),
-                    0x4000..=0x400f | 0x4016 | 0x4017 => d.write(addr, v),
+                    0x8000..=0xffff | 0x4000..=0x400f | 0x4016 | 0x4017 => d.write(addr, v),
                     _ => {}
                 }
                 v

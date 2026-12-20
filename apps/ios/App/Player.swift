@@ -139,7 +139,7 @@ final class Player: UIViewController, UIDocumentPickerDelegate {
             defer { if scoped { url.stopAccessingSecurityScopedResource() } }
             let file = try FileHandle(forReadingFrom: url)
             defer { try? file.close() }
-            let data = try file.read(upToCount: readingCSV ? 200000 : 40977) ?? Data()
+            let data = try file.read(upToCount: readingCSV ? 200000 : 65553) ?? Data()
             if readingCSV, let rom {
                 let csv = try replay(rom, String(decoding: data, as: UTF8.self))
                 let result = FileManager.default.temporaryDirectory.appendingPathComponent("ios.csv")

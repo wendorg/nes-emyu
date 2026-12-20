@@ -31,3 +31,7 @@ sh tests/run.sh android.csv ios.csv web.csv
 ```
 
 引数を省くとコアと Rust 参照だけを検査する。比較形式と独立検査の範囲は [共通 QA](tests/README.md) を参照。
+
+## Mapper 4（試験対応）
+
+iNES の PRG 32 KiB、CHR 32 KiB、フラグ 0x40 / 0x41 に対応。IRQ は描画走査線単位の近似で、PRG RAM は未対応です。

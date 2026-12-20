@@ -15,7 +15,7 @@ final class Console {
     private(set) var frame: UInt64 = 0
 
     init(_ data: Data) throws {
-        guard data.count <= 40976 else { throw Failure(message: "ROM too large") }
+        guard data.count <= 65552 else { throw Failure(message: "ROM too large") }
         var result: OpaquePointer?
         let code = data.withUnsafeBytes {
             nes_load($0.bindMemory(to: UInt8.self).baseAddress, UInt32(data.count), &result)

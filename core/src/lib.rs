@@ -1,4 +1,10 @@
+mod apu;
+mod bus;
+mod cart;
+mod cpu;
 mod machine;
+mod pads;
+mod ppu;
 pub use machine::*;
 
 /// One CPU cycle. DMA substitutes its own access while the CPU stalls.

@@ -55,6 +55,11 @@ impl Cartridge {
         self.prg[usize::from(addr) & (self.prg.len() - 1)]
     }
 
+    /// Complete 8 KiB CHR-ROM for the PPU.
+    pub fn chr(&self) -> &[u8] {
+        &self.chr
+    }
+
     /// PPU $0000-$1FFF.
     pub fn ppu_read(&self, addr: u16) -> u8 {
         self.chr[usize::from(addr) & (CHR - 1)]
@@ -83,6 +88,18 @@ mod tests {
         bytes[end] = 8;
         bytes[end + CHR - 1] = 9;
         bytes
+    }
+
+    #[test]
+    fn chr_returns_entire_pattern_table_pair() {
+        let expected: Vec<u8> = (0..8192).map(|i| (i ^ (i >> 8)) as u8).collect();
+        for banks in [1, 2] {
+            let mut bytes = rom(banks);
+            let start = bytes.len() - expected.len();
+            bytes[start..].copy_from_slice(&expected);
+            let cart = Cartridge::load(&bytes).unwrap();
+            assert_eq!(cart.chr(), expected.as_slice());
+        }
     }
 
     #[test]

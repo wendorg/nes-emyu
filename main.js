@@ -128,7 +128,7 @@ file.onchange = test.onchange = async (e) => {
     controls(true);
     try {
         if (input === file) {
-            if (f.size > 40976)
+            if (f.size > 65552)
                 throw Error('長さ不一致');
             candidate = new Uint8Array(await f.arrayBuffer());
             worker.postMessage({ id: job, rom: candidate });
@@ -179,7 +179,6 @@ worker.onmessage = ({ data: m }) => {
     pump();
 };
 controls();
-
 async function demo() {
     controls(true);
     try {

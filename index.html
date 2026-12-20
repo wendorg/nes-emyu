@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NROM プレイヤー</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:#15171c;color:#efeee9;font:14px system-ui;text-align:center;max-width:960px}
+header,nav,footer{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px auto}
+button,.file{font:inherit;font-weight:bold;background:#373d46;color:white;border:0;border-radius:9px;padding:10px;cursor:pointer}
+button:disabled,.file:has(:disabled){opacity:.5}
+canvas{display:block;margin:auto;width:min(100%,55dvh,640px);height:auto;background:black;image-rendering:pixelated}
+#pad{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-width:480px;margin:12px auto}
+#pad button{min-height:44px;padding:0;font-size:18px}
+#pad .action{background:#c23b50;border-radius:40px}
+#pad .down,#play{background:#78e2bf;color:#132723}
+a{color:#78e2bf}
+footer{color:#bcc4ca;font-size:12px}
+@media(orientation:landscape) and (max-height:560px){
+main{display:grid;grid-template-columns:45% 55%;align-items:center}
+canvas{width:min(100%,80dvh)}
+#pad{width:95%}
+}
+</style>
+<header><strong>NROM / NTSC</strong><label class="file">ROM 選択<input hidden type="file" id="rom" accept=".nes"></label><span role="status" id="info">端末内で実行</span></header>
+<main>
+<canvas width="256" height="240" id="screen"></canvas>
+<section>
+<nav><button id="play" disabled>開始</button><button id="reset" disabled>リセット</button><label><input id="mute" type="checkbox">無音</label></nav>
+<div id="pad">
+<button data-bit="16" style="grid-column:2">↑</button>
+<button data-bit="64" style="grid-column:1">←</button>
+<button data-bit="128" style="grid-column:3">→</button>
+<button data-bit="2" class="action" style="grid-column:5">B</button>
+<button data-bit="1" class="action">A</button>
+<button data-bit="32" style="grid-column:2">↓</button>
+<button data-bit="4" style="grid-column:4/6">Select</button><button data-bit="8">Start</button>
+</div>
+<footer>音切れ <output id="misses">0</output><label class="file">T7 CSV 照合<input hidden type="file" id="test" accept=".csv" disabled></label><a hidden id="download" download="web.csv">結果 CSV</a></footer>
+</section>
+</main>
+<script type="module" src="./main.js"></script>
+</html>
